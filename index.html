@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula Virtual</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barra de navegación -->
+  <header class="navbar">
+    <h1>Aula Virtual</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#clases">Clases</a>
+      <a href="#sobre-nosotros">Sobre Nosotros</a>
+      <a href="#contacto">Contáctenos</a>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="seccion">
+    <h2>Bienvenido</h2>
+    <p>Explora nuestras clases y reserva tu horario.</p>
+  </section>
+
+  <!-- Clases -->
+  <section id="clases" class="seccion">
+    <h2>Clases disponibles</h2>
+
+    <div class="clase-card">
+      <h3>Primaria</h3>
+      <p>16:00 – 17:00 → 8€</p>
+      <button onclick="reservarClase('Primaria 16:00 – 17:00 (8€)')">Reservar clase</button>
+    </div>
+
+    <div class="clase-card">
+      <h3>Primaria</h3>
+      <p>17:00 – 18:00 → 8€</p>
+      <button onclick="reservarClase('Primaria 17:00 – 18:00 (8€)')">Reservar clase</button>
+    </div>
+
+    <div class="clase-card">
+      <h3>ESO</h3>
+      <p>18:00 – 19:00 → 8€</p>
+      <button onclick="reservarClase('ESO 18:00 – 19:00 (8€)')">Reservar clase</button>
+    </div>
+
+    <div class="clase-card">
+      <h3>ESO</h3>
+      <p>19:00 – 20:00 → 8€</p>
+      <button onclick="reservarClase('ESO 19:00 – 20:00 (8€)')">Reservar clase</button>
+    </div>
+  </section>
+
+  <!-- Sobre Nosotros -->
+  <section id="sobre-nosotros" class="seccion">
+    <h2>Sobre Nosotros</h2>
+    <p>En Aula Virtual creemos en una pedagogía activa, cercana y personalizada. 
+       Nuestro objetivo es ofrecer a los alumnos un espacio de aprendizaje en el 
+       que puedan crecer, resolver dudas y reforzar conocimientos de manera práctica 
+       y dinámica.</p>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="seccion">
+    <h2>Contáctenos</h2>
+    <p>Teléfono: <span id="telefono">606679511</span></p>
+    <a href="tel:606679511" class="btn-llamar">📞 Llamar ahora</a>
+    <button onclick="copiarTelefono()">📋 Copiar número</button>
+  </section>
+
+  <!-- Formulario reserva (modal) -->
+  <div id="formulario-reserva" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarFormulario()">&times;</span>
+      <h2>Reservar clase</h2>
+      <form action="https://formspree.io/f/TU_ENDPOINT_AQUI" method="POST">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Clase seleccionada:</label>
+        <input type="text" name="clase" id="clase-seleccionada" readonly>
+
+        <label>Mensaje:</label>
+        <textarea name="mensaje"></textarea>
+
+        <button type="submit">Enviar reserva</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
